@@ -10,10 +10,8 @@ public class Game {
 
     public Game() {
         board = new Board();
-        playerOne = new Player("X");
-        playerTwo = new Player("O");
-        currentPlayer = playerOne;
         scanner = new Scanner(System.in);
+        setGameMode(1);
     }
 
 
@@ -22,6 +20,9 @@ public class Game {
 
 
         System.out.println("Welcome to Tic-Tac-Toe!");
+
+        int gameMode = getGameMode();
+        setGameMode(gameMode);
 
 
         while (playAgain) {
@@ -42,7 +43,23 @@ public class Game {
 
         while (!gameOver) {
             board.display();
-            int move = getMove();
+
+            int move;
+
+            if (isCurrentPlayerComputer()) {
+                OpportunisticComputerPlayer computer =
+                        (OpportunisticComputerPlayer) currentPlayer;
+
+                move = computer.chooseMove(board, getOpponentSymbol());
+
+                System.out.println(
+                        "Computer " + currentPlayer.getSymbol()
+                                + " chooses space " + move + "."
+                );
+            } else {
+                System.out.println("Player " + currentPlayer.getSymbol() + "'s turn.");
+                move = getMove();
+            }
 
 
             boolean moveMade = board.makeMove(move, currentPlayer.getSymbol());
@@ -66,6 +83,32 @@ public class Game {
         }
     }
 
+    public int getGameMode() {
+        while (true) {
+            System.out.println();
+            System.out.println("Choose a game mode:");
+            System.out.println("1. Human vs Human");
+            System.out.println("2. Human vs Computer");
+            System.out.println("3. Computer vs Human");
+            System.out.print("Enter your choice: ");
+
+            String input = scanner.nextLine();
+            input = input.trim();
+
+            try {
+                int gameMode = Integer.parseInt(input);
+
+                if (gameMode >= 1 && gameMode <= 3) {
+                    return gameMode;
+                }
+
+                System.out.println("That is not a valid choice!");
+            } catch (NumberFormatException e) {
+                System.out.println("That is not a valid choice!");
+            }
+        }
+    }
+
 
     public int getMove() {
         while (true) {
@@ -83,7 +126,6 @@ public class Game {
         }
     }
 
-
     public boolean askPlayAgain() {
         while (true) {
             System.out.print("Would you like to play again (yes/no)? ");
@@ -100,6 +142,36 @@ public class Game {
             }
         }
     }
+
+    public void setGameMode(int gameMode) {
+        if (gameMode == 2) {
+            playerOne = new Player("X");
+            playerTwo = new OpportunisticComputerPlayer("O");
+        } else if (gameMode == 3) {
+            playerOne = new OpportunisticComputerPlayer("X");
+            playerTwo = new Player("O");
+        } else {
+            playerOne = new Player("X");
+            playerTwo = new Player("O");
+        }
+
+        currentPlayer = playerOne;
+    }
+
+
+    public boolean isCurrentPlayerComputer() {
+        return currentPlayer instanceof OpportunisticComputerPlayer;
+    }
+
+    public String getOpponentSymbol() {
+        if (currentPlayer == playerOne) {
+            return playerTwo.getSymbol();
+        } else {
+            return playerOne.getSymbol();
+        }
+    }
+
+
 
 
     public void switchPlayer() {

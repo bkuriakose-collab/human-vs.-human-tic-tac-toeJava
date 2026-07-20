@@ -158,4 +158,49 @@ public class BoardTest {
 
         assertTrue(board.isTie());
     }
+
+    @Test
+    public void testBoardStartsEmpty() {
+        Board board = new Board();
+
+        assertTrue(board.isEmpty());
+    }
+
+    @Test
+    public void testBoardIsNotEmptyAfterMove() {
+        Board board = new Board();
+
+        board.makeMove(1, "X");
+
+        assertFalse(board.isEmpty());
+    }
+
+    @Test
+    public void testMoveCount() {
+        Board board = new Board();
+
+        board.makeMove(1, "X");
+        board.makeMove(5, "O");
+
+        assertEquals(2, board.getMoveCount());
+    }
+
+    @Test
+    public void testMoveWouldWin() {
+        Board board = new Board();
+
+        board.makeMove(1, "X");
+        board.makeMove(2, "X");
+
+        assertTrue(board.wouldWin(3, "X"));
+    }
+
+    @Test
+    public void testMoveWouldNotWin() {
+        Board board = new Board();
+
+        board.makeMove(1, "X");
+
+        assertFalse(board.wouldWin(2, "X"));
+    }
 }

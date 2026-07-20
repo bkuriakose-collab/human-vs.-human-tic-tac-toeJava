@@ -72,6 +72,38 @@ public class Board {
         return isFull() && !hasWinner("X") && !hasWinner("O");
     }
 
+    public boolean isEmpty() {
+        return getMoveCount() == 0;
+    }
+
+    public int getMoveCount() {
+        int count = 0;
+
+        for (int i = 0; i < spaces.length; i++) {
+            if (spaces[i].equals("X") || spaces[i].equals("O")) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public boolean wouldWin(int position, String symbol) {
+        if (!isValidMove(position)) {
+            return false;
+        }
+
+        String originalValue = spaces[position - 1];
+
+        spaces[position - 1] = symbol;
+        boolean winner = hasWinner(symbol);
+        spaces[position - 1] = originalValue;
+
+        return winner;
+    }
+
+
+
 
     public void reset() {
         for (int i = 0; i < spaces.length; i++) {

@@ -36,4 +36,45 @@ public class GameTest {
 
         assertEquals("X", game.getCurrentPlayerSymbol());
     }
+
+    @Test
+    public void testHumanVsHumanMode() {
+        Game game = new Game();
+
+        game.setGameMode(1);
+
+        assertFalse(game.isCurrentPlayerComputer());
+
+        game.switchPlayer();
+
+        assertFalse(game.isCurrentPlayerComputer());
+    }
+
+    @Test
+    public void testHumanVsComputerMode() {
+        Game game = new Game();
+
+        game.setGameMode(2);
+
+        assertFalse(game.isCurrentPlayerComputer());
+
+        game.switchPlayer();
+
+        assertTrue(game.isCurrentPlayerComputer());
+    }
+
+    @Test
+    public void testComputerVsHumanMode() {
+        Game game = new Game();
+
+        game.setGameMode(3);
+
+        assertTrue(game.isCurrentPlayerComputer());
+
+        game.switchPlayer();
+
+        assertFalse(game.isCurrentPlayerComputer());
+    }
+
+
 }
