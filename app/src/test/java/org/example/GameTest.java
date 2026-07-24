@@ -76,5 +76,43 @@ public class GameTest {
         assertFalse(game.isCurrentPlayerComputer());
     }
 
+    @Test
+    public void testHumanVsAdjacentComputerMode() {
+        Game game = new Game();
+
+        game.setGameMode(4);
+
+        assertFalse(game.isCurrentPlayerComputer());
+
+        game.switchPlayer();
+
+        assertTrue(game.isCurrentPlayerComputer());
+        assertTrue(game.isCurrentPlayerAdjacentComputer());
+    }
+
+    @Test
+    public void testAdjacentComputerVsHumanMode() {
+        Game game = new Game();
+
+        game.setGameMode(5);
+
+        assertTrue(game.isCurrentPlayerComputer());
+        assertTrue(game.isCurrentPlayerAdjacentComputer());
+
+        game.switchPlayer();
+
+        assertFalse(game.isCurrentPlayerComputer());
+    }
+
+    @Test
+    public void testOpportunisticComputerIsNotAdjacentComputer() {
+        Game game = new Game();
+
+        game.setGameMode(2);
+        game.switchPlayer();
+
+        assertTrue(game.isCurrentPlayerComputer());
+        assertFalse(game.isCurrentPlayerAdjacentComputer());
+    }
 
 }

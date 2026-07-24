@@ -32,7 +32,7 @@ public class OpportunisticComputerPlayer extends Player {
             }
         }
 
-        .
+        
         for (int position = 1; position <= 9; position++) {
             if (board.wouldWin(position, opponentSymbol)) {
                 return position;

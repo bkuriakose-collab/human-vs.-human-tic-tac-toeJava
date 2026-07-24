@@ -6,6 +6,7 @@ public class Game {
     private Player playerTwo;
     private Player currentPlayer;
     private Scanner scanner;
+    private int previousMove;
 
 
     public Game() {
@@ -38,6 +39,7 @@ public class Game {
     public void playOneGame() {
         board.reset();
         currentPlayer = playerOne;
+        previousMove = 0;
         boolean gameOver = false;
 
 
@@ -46,14 +48,24 @@ public class Game {
 
             int move;
 
-            if (isCurrentPlayerComputer()) {
+            if (currentPlayer instanceof AdjacentComputerPlayer) {
+                AdjacentComputerPlayer computer =
+                        (AdjacentComputerPlayer) currentPlayer;
+
+                move = computer.chooseMove(board, previousMove);
+
+                System.out.println(
+                        "Adjacent computer " + currentPlayer.getSymbol()
+                                + " chooses space " + move + "."
+                );
+            } else if (currentPlayer instanceof OpportunisticComputerPlayer) {
                 OpportunisticComputerPlayer computer =
                         (OpportunisticComputerPlayer) currentPlayer;
 
                 move = computer.chooseMove(board, getOpponentSymbol());
 
                 System.out.println(
-                        "Computer " + currentPlayer.getSymbol()
+                        "Opportunistic computer " + currentPlayer.getSymbol()
                                 + " chooses space " + move + "."
                 );
             } else {
@@ -61,11 +73,12 @@ public class Game {
                 move = getMove();
             }
 
-
             boolean moveMade = board.makeMove(move, currentPlayer.getSymbol());
 
 
             if (moveMade) {
+                previousMove = move;
+
                 if (board.hasWinner(currentPlayer.getSymbol())) {
                     board.display();
                     System.out.println("Player " + currentPlayer.getSymbol() + " wins!");
@@ -88,8 +101,10 @@ public class Game {
             System.out.println();
             System.out.println("Choose a game mode:");
             System.out.println("1. Human vs Human");
-            System.out.println("2. Human vs Computer");
-            System.out.println("3. Computer vs Human");
+            System.out.println("2. Human vs Opportunistic Computer");
+            System.out.println("3. Opportunistic Computer vs Human");
+            System.out.println("4. Human vs Adjacent Computer");
+            System.out.println("5. Adjacent Computer vs Human");
             System.out.print("Enter your choice: ");
 
             String input = scanner.nextLine();
@@ -98,7 +113,7 @@ public class Game {
             try {
                 int gameMode = Integer.parseInt(input);
 
-                if (gameMode >= 1 && gameMode <= 3) {
+                if (gameMode >= 1 && gameMode <= 5) {
                     return gameMode;
                 }
 
@@ -150,6 +165,15 @@ public class Game {
         } else if (gameMode == 3) {
             playerOne = new OpportunisticComputerPlayer("X");
             playerTwo = new Player("O");
+
+    } else if (gameMode == 4) {
+        playerOne = new Player("X");
+        playerTwo = new AdjacentComputerPlayer("O");
+    } else if (gameMode == 5) {
+            playerOne = new AdjacentComputerPlayer("X");
+            playerTwo = new Player("O");
+
+
         } else {
             playerOne = new Player("X");
             playerTwo = new Player("O");
@@ -160,7 +184,10 @@ public class Game {
 
 
     public boolean isCurrentPlayerComputer() {
-        return currentPlayer instanceof OpportunisticComputerPlayer;
+        return currentPlayer instanceof OpportunisticComputerPlayer  || currentPlayer instanceof AdjacentComputerPlayer;
+    }
+    public boolean isCurrentPlayerAdjacentComputer() {
+        return currentPlayer instanceof AdjacentComputerPlayer;
     }
 
     public String getOpponentSymbol() {
